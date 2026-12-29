@@ -15,6 +15,19 @@ def test_load_documents_valid_directory(temp_document_dir: Path) -> None:
     assert documents[0].text == "alpha beta gamma\n"
 
 
+def test_document_ids_distinguish_files_with_the_same_stem(tmp_path: Path) -> None:
+    for name in ("notes.txt", "notes.md", "notes.md.txt"):
+        (tmp_path / name).write_text("same contents", encoding="utf-8")
+
+    first = load_documents(tmp_path)
+    second = load_documents(tmp_path)
+
+    assert [doc.document_id for doc in first] == ["notes.md", "notes.md.txt", "notes.txt"]
+    assert [(doc.filename, doc.document_id) for doc in second] == [
+        (doc.filename, doc.document_id) for doc in first
+    ]
+
+
 def test_load_documents_empty_directory(tmp_path: Path) -> None:
     empty_dir = tmp_path / "empty"
     empty_dir.mkdir()

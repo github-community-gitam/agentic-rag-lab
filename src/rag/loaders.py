@@ -43,7 +43,7 @@ def load_documents(directory: str | Path) -> list[Document]:
         relative_source = file_path.relative_to(path).as_posix()
         documents.append(
             Document(
-                document_id=file_path.stem,
+                document_id=relative_source,
                 text=content,
                 metadata={
                     "source": relative_source,

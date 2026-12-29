@@ -98,7 +98,7 @@ The loader supports both `.txt` and `.md` files and preserves deterministic orde
 ## Architecture Explanation
 
 ### Documents
-The loader reads UTF-8 text files from a directory and converts them into a lightweight `Document` model. It sorts files deterministically, filters unsupported file types, and preserves metadata such as source and filename.
+The loader reads UTF-8 text files from a directory and converts them into a lightweight `Document` model. It sorts files deterministically, filters unsupported file types, and preserves metadata such as source and filename. The document ID is the relative source path including its extension, so `notes.md` and `notes.txt` produce distinct document and chunk IDs.
 
 ### Loader
 The loader is purposely small and explicit. It is responsible for turning raw files into consistent `Document` objects without performing any network access.
